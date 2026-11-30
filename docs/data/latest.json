@@ -1,22 +1,21 @@
 {
  "agent_version": "0.1.0",
  "mode": "live",
- "run_at": "2026-11-23T01:08:47+00:00",
- "as_of": "2026-11-23",
+ "run_at": "2026-11-30T19:43:44+00:00",
+ "as_of": "2026-11-30",
  "summary": {
   "indicators": 3,
   "errors": 0,
   "to_review": 2,
-  "new_releases": 0,
-  "rows_added": 0
+  "new_releases": 1,
+  "rows_added": 4
  },
  "status_lines": [
-  "No new data for any indicator since the last run.",
-  "DGS10: no new data since the last run (latest 2026-11-19).",
+  "DGS10: 4 new observation(s) added (2026-11-20, 2026-11-23, 2026-11-24, 2026-11-25).",
   "CPIAUCSL: no new data since the last run (latest 2026-10-01).",
   "CPILFESL: no new data since the last run (latest 2026-10-01).",
   "Coming up in the next 7 days:",
-  "  Mon Nov 23: Risk-free rate: 10-year Treasury (H.15 Selected Interest Rates), prior business day's data (then every business day)"
+  "  Mon Nov 30: Risk-free rate: 10-year Treasury (H.15 Selected Interest Rates), prior business day's data (then every business day)"
  ],
  "calendar": [
   {
@@ -24,7 +23,7 @@
    "indicator": "Risk-free rate: 10-year Treasury",
    "release": "H.15 Selected Interest Rates",
    "source": "https://fred.stlouisfed.org/releases/calendar?rid=18",
-   "date": "2026-11-23",
+   "date": "2026-11-30",
    "covers": "prior business day's data",
    "next_week": true,
    "note": "Published every business day; next date shown."
@@ -61,19 +60,15 @@
    "headline_type": "level",
    "headline_label": "Level",
    "source_url": "https://fred.stlouisfed.org/series/DGS10",
-   "latest_date": "2026-11-19",
-   "latest_value": 5.04,
-   "prior_date": "2026-11-18",
-   "prior_value": 5.07,
-   "headline": 5.04,
-   "headline_prior": 5.07,
+   "latest_date": "2026-11-25",
+   "latest_value": 4.85,
+   "prior_date": "2026-11-24",
+   "prior_value": 4.91,
+   "headline": 4.85,
+   "headline_prior": 4.91,
    "headline_gap": null,
-   "z_move": -0.52,
+   "z_move": -1.0,
    "spark": [
-    [
-     "2021-12-03",
-     1.35
-    ],
     [
      "2021-12-10",
      1.48
@@ -1108,17 +1103,27 @@
     ],
     [
      "2026-11-20",
-     5.04
+     4.92
+    ],
+    [
+     "2026-11-27",
+     4.85
     ]
    ],
-   "headline_change": -0.03,
-   "fred_last_updated": "2026-11-20 15:17:26-06",
-   "flags": [],
-   "note": "Risk-free rate: 10-year Treasury was 5.04% on Nov 19, 2026, down 3 bp.",
+   "headline_change": -0.06,
+   "fred_last_updated": "2026-11-27 15:16:44-06",
+   "flags": [
+    {
+     "kind": "new_release",
+     "severity": "info",
+     "message": "New observation for 2026-11-25."
+    }
+   ],
+   "note": "Risk-free rate: 10-year Treasury was 4.85% on Nov 25, 2026, down 6 bp.",
    "csv": {
     "file": "csv/DGS10.csv",
-    "added": 0,
-    "rows": 1722
+    "added": 4,
+    "rows": 1726
    }
   },
   {
