@@ -1,6 +1,7 @@
-Run at 2026-12-01T17:43:04+00:00 (live)
-[live] 3 indicators · 1 rows added · 2 to review · 0 errors
-DGS10: 1 new observation(s) added (2026-11-27).
+Run at 2026-12-01T17:57:55+00:00 (live)
+[live] 3 indicators · 0 rows added · 0 to review · 0 errors
+No new data for any indicator since the last run.
+DGS10: no new data since the last run (latest 2026-11-27).
 CPIAUCSL: no new data since the last run (latest 2026-10-01).
 CPILFESL: no new data since the last run (latest 2026-10-01).
 Coming up in the next 7 days:

@@ -1,17 +1,18 @@
 {
  "agent_version": "0.1.0",
  "mode": "live",
- "run_at": "2026-12-01T17:43:04+00:00",
+ "run_at": "2026-12-01T17:57:55+00:00",
  "as_of": "2026-12-01",
  "summary": {
   "indicators": 3,
   "errors": 0,
-  "to_review": 2,
-  "new_releases": 1,
-  "rows_added": 1
+  "to_review": 0,
+  "new_releases": 0,
+  "rows_added": 0
  },
  "status_lines": [
-  "DGS10: 1 new observation(s) added (2026-11-27).",
+  "No new data for any indicator since the last run.",
+  "DGS10: no new data since the last run (latest 2026-11-27).",
   "CPIAUCSL: no new data since the last run (latest 2026-10-01).",
   "CPILFESL: no new data since the last run (latest 2026-10-01).",
   "Coming up in the next 7 days:",
@@ -1112,17 +1113,11 @@
    ],
    "headline_change": 0.09,
    "fred_last_updated": "2026-11-30 15:17:00-06",
-   "flags": [
-    {
-     "kind": "new_release",
-     "severity": "info",
-     "message": "New observation for 2026-11-27."
-    }
-   ],
+   "flags": [],
    "note": "Risk-free rate: 10-year Treasury was 4.94% on Nov 27, 2026, up 9 bp.",
    "csv": {
     "file": "csv/DGS10.csv",
-    "added": 1,
+    "added": 0,
     "rows": 1727
    }
   },
@@ -1385,18 +1380,22 @@
      3.717
     ]
    ],
+   "headline_fallback": {
+    "date": "2026-09-01",
+    "value": 3.717
+   },
    "headline_change": null,
    "mom_pct": 0.35,
    "yoy_pct": null,
    "fred_last_updated": "2026-11-10 08:12:46-06",
    "flags": [
     {
-     "kind": "calc_gap",
-     "severity": "review",
-     "message": "Year-over-year change can't be calculated for 2026-10-01: FRED has no value for 2025-10-01. Shown as blank, not estimated. Decide with the committee how to report it."
+     "kind": "known_gap",
+     "severity": "info",
+     "message": "Year-over-year for Oct 2026 not available: BLS canceled the October 2025 CPI release (2025 federal government shutdown). Left blank, not estimated. Latest available y/y: 3.7% (Sep 2026)."
     }
    ],
-   "note": "Inflation: CPI (headline): index at 337.476 in Oct 2026; the year-over-year change isn't available because FRED has no value for Oct 2025.",
+   "note": "Inflation: CPI (headline): index at 337.476 in Oct 2026; y/y isn't available because there is no Oct 2025 value. Latest available: 3.7% y/y in Sep 2026.",
    "csv": {
     "file": "csv/CPIAUCSL.csv",
     "added": 0,
@@ -1662,18 +1661,22 @@
      2.566
     ]
    ],
+   "headline_fallback": {
+    "date": "2026-09-01",
+    "value": 2.566
+   },
    "headline_change": null,
    "mom_pct": 0.296,
    "yoy_pct": null,
    "fred_last_updated": "2026-11-10 08:13:38-06",
    "flags": [
     {
-     "kind": "calc_gap",
-     "severity": "review",
-     "message": "Year-over-year change can't be calculated for 2026-10-01: FRED has no value for 2025-10-01. Shown as blank, not estimated. Decide with the committee how to report it."
+     "kind": "known_gap",
+     "severity": "info",
+     "message": "Year-over-year for Oct 2026 not available: BLS canceled the October 2025 CPI release (2025 federal government shutdown). Left blank, not estimated. Latest available y/y: 2.6% (Sep 2026)."
     }
    ],
-   "note": "Inflation: core CPI: index at 339.9 in Oct 2026; the year-over-year change isn't available because FRED has no value for Oct 2025.",
+   "note": "Inflation: core CPI: index at 339.9 in Oct 2026; y/y isn't available because there is no Oct 2025 value. Latest available: 2.6% y/y in Sep 2026.",
    "csv": {
     "file": "csv/CPILFESL.csv",
     "added": 0,
