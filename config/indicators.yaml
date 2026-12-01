@@ -30,6 +30,13 @@ settings:
   csv_start: "2020-01-01"       # first date written to each CSV on its first run
   z_window_years: 5             # trailing window for "unusual move" checks
   output_dir: "docs/data"       # GitHub Pages serves /docs
+  # Documented holes at the source. A y/y that needs one of these dates is left
+  # blank (never estimated) and reported once as a known gap, not re-flagged
+  # for review on every run. Add an entry only after the team has checked it.
+  known_gaps:
+    - date: "2025-10-01"
+      series: [CPIAUCSL, CPILFESL]
+      reason: "BLS canceled the October 2025 CPI release (2025 federal government shutdown)"
 
 indicators:
   - {id: DGS10, name: "Risk-free rate: 10-year Treasury", group: Rates, frequency: D, units: "%",

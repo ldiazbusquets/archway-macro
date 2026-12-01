@@ -15,7 +15,8 @@ def flag(kind: str, severity: str, message: str) -> dict:
     return {"kind": kind, "severity": severity, "message": message}
 
 
-def check_series(s: pd.Series, ind: dict, metrics: dict, prior_state: dict | None, today: pd.Timestamp) -> list[dict]:
+def check_series(s: pd.Series, ind: dict, metrics: dict, prior_state: dict | None, today: pd.Timestamp,
+                 known_gaps: list[dict] | None = None) -> list[dict]:
     flags = []
     clean = s.dropna()
 
@@ -38,9 +39,19 @@ def check_series(s: pd.Series, ind: dict, metrics: dict, prior_state: dict | Non
 
     # 3b. A calculation that can't be done for the latest date (data gap at the source)
     if metrics.get("headline_gap"):
-        flags.append(flag("calc_gap", "review",
-                          f"Year-over-year change can't be calculated for {metrics['latest_date']}: FRED has no value for "
-                          f"{metrics['headline_gap']}. Shown as blank, not estimated. Decide with the committee how to report it."))
+        gap = metrics["headline_gap"]
+        known = next((g for g in (known_gaps or []) if g["date"] == gap and ind["id"] in g.get("series", [])), None)
+        fb = metrics.get("headline_fallback")
+        tail = f" Latest available y/y: {fb['value']:.1f}% ({pd.Timestamp(fb['date']).strftime('%b %Y')})." if fb else ""
+        if known:
+            flags.append(flag("known_gap", "info",
+                              f"Year-over-year for {pd.Timestamp(metrics['latest_date']).strftime('%b %Y')} not available: "
+                              f"{known['reason']}. Left blank, not estimated.{tail}"))
+        else:
+            flags.append(flag("calc_gap", "review",
+                              f"Year-over-year change can't be calculated for {metrics['latest_date']}: FRED has no value for "
+                              f"{gap}. Shown as blank, not estimated.{tail} If this is a known hole at the source, add it to "
+                              f"known_gaps in config/indicators.yaml."))
 
     # 4. Revisions to values already published
     if prior_state and prior_state.get("recent"):

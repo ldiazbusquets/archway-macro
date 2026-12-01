@@ -96,6 +96,8 @@ def compute_metrics(s: pd.Series, ind: dict, window_years: int) -> dict:
     }
     if out["headline"] is None and ind["headline"] == "yoy_pct":
         out["headline_gap"] = (latest_date - pd.DateOffset(years=1)).strftime("%Y-%m-%d")
+        if len(h):   # newest y/y that CAN be computed, always shown with its own date
+            out["headline_fallback"] = {"date": h.index[-1].strftime("%Y-%m-%d"), "value": round(float(h.iloc[-1]), 3)}
     if out["headline"] is not None and out["headline_prior"] is not None:
         out["headline_change"] = round(out["headline"] - out["headline_prior"], 3)
     else:

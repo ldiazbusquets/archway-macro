@@ -57,7 +57,8 @@ def write_workbook(out: Path, rows: list[dict], status_lines: list[str], run_at:
         cell = ws.cell(row=r0, column=j, value=c)
         cell.font, cell.fill = HEAD, HEAD_FILL
     for i, r in enumerate(rows, r0 + 1):
-        flags = "; ".join(f"{f['severity'].upper()}: {f['message']}" for f in r.get("flags", []) if f["severity"] != "info")
+        flags = "; ".join(f"{'NOTE' if f['kind'] == 'known_gap' else f['severity'].upper()}: {f['message']}"
+                          for f in r.get("flags", []) if f["severity"] != "info" or f["kind"] == "known_gap")
         added = r.get("csv", {}).get("added", 0)
         vals = [r["name"], r["id"], r.get("latest_date"), r.get("latest_value"), r.get("headline_label"),
                 r.get("headline"), r.get("prior_date"), r.get("prior_value"),

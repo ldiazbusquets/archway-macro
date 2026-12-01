@@ -94,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
             m = compute_metrics(s, ind, st["z_window_years"])
             row.update(m)
             row["fred_last_updated"] = meta.get("last_updated")
-            row["flags"] = check_series(s, ind, m, state.get(sid), today)
+            row["flags"] = check_series(s, ind, m, state.get(sid), today, st.get("known_gaps"))
             row["note"] = rule_note(ind, m)
             new_state[sid] = snapshot(s)
             h = update_csv(out / "csv" / f"{sid}.csv", s, ind, run_at, st.get("csv_start", st["history_start"]))

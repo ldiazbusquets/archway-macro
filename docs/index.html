@@ -267,6 +267,7 @@ function fmtChg(r){
   if(r.units==="%"||r.units==="pp")return sign+Math.round(Math.abs(c)*100)+" bp";
   return sign+(Math.abs(c)>=100?Math.round(Math.abs(c)).toLocaleString():Math.abs(c).toFixed(1));
 }
+function mon(d){return new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"short",year:"numeric"});}
 function period(r){
   if(!r.latest_date)return"No data yet";
   const d=new Date(r.latest_date+"T00:00:00");
@@ -351,21 +352,21 @@ function status(r){
 function drawRows(){
   const d=DATA,groups=[...new Set(d.indicators.map(r=>r.group))].filter(g=>FILTER==="All"||g===FILTER);
   $("rows").innerHTML=groups.map(g=>`<div class="gh">${esc(g)}</div>`+d.indicators.filter(r=>r.group===g).map(r=>{const[sk,sl]=status(r);
-    return `<button type="button" class="row" data-id="${esc(r.id)}"><span class="nm"><b>${esc(r.name)}</b><small>${esc(r.id)} · ${FREQ[r.frequency]}</small></span><span class="v r">${fmtVal(r,r.headline)}<small>${esc(unit(r))}</small></span><span class="c r">${esc(fmtChg(r))}</span><span class="t">${spark(r.spark)}</span><span class="p">${esc(period(r))}</span><span class="r"><span class="st ${sk}"><i></i>${sl}</span></span></button>`;}).join("")).join("");
+    return `<button type="button" class="row" data-id="${esc(r.id)}"><span class="nm"><b>${esc(r.name)}</b><small>${esc(r.id)} · ${FREQ[r.frequency]}</small></span><span class="v r">${r.headline==null&&r.headline_fallback?`${fmtVal(r,r.headline_fallback.value)}<small>${esc(unit(r))} · ${esc(mon(r.headline_fallback.date))}</small>`:`${fmtVal(r,r.headline)}<small>${esc(unit(r))}</small>`}</span><span class="c r">${esc(fmtChg(r))}</span><span class="t">${spark(r.spark)}</span><span class="p">${esc(period(r))}</span><span class="r"><span class="st ${sk}"><i></i>${sl}</span></span></button>`;}).join("")).join("");
   document.querySelectorAll(".row").forEach(b=>b.onclick=()=>openDetail(b.dataset.id));
 }
 
 function openDetail(id){
   const r=DATA.indicators.find(x=>x.id===id);
   const kv=[["Latest value",r.latest_value!=null?Number(r.latest_value).toLocaleString("en-US",{maximumFractionDigits:2}):"n/a"],["Prior value",r.prior_value!=null?Number(r.prior_value).toLocaleString("en-US",{maximumFractionDigits:2}):"n/a"],
-    ["Headline ("+r.headline_label+")",fmtVal(r,r.headline)+" "+unit(r)],["Move z-score",r.z_move??"n/a"]];
+    ["Headline ("+r.headline_label+")",r.headline==null&&r.headline_fallback?`n/a for ${period(r)}; latest available ${fmtVal(r,r.headline_fallback.value)} ${unit(r)} (${mon(r.headline_fallback.date)})`:fmtVal(r,r.headline)+" "+unit(r)],["Move z-score",r.z_move??"n/a"]];
   if(r.mom_pct!=null)kv.push(["m/m %",r.mom_pct.toFixed(2)]);
   if(r.yoy_pct!=null)kv.push(["y/y %",r.yoy_pct.toFixed(2)]);
   kv.push(["Units",r.units],["FRED updated",r.fred_last_updated?r.fred_last_updated.slice(0,16):(DATA.mode==="demo"?"demo":"n/a")]);
   $("detail").innerHTML=`<h2 id="dTitle">${esc(r.name)}</h2><div class="meta">${esc(period(r))} · ${FREQ[r.frequency]} · FRED series <a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.id)}</a></div>
   ${bigChart(r)}<div class="kv">${kv.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
   <p class="note">${esc(r.note)}</p>
-  ${r.flags.length?`<ul class="fl">${r.flags.map(f=>`<li><span class="sev ${f.severity}">${f.severity==="info"?"NEW":f.severity.toUpperCase()}</span>${esc(f.message)}</li>`).join("")}</ul>`:""}
+  ${r.flags.length?`<ul class="fl">${r.flags.map(f=>`<li><span class="sev ${f.severity}">${f.kind==="known_gap"?"NOTE":f.severity==="info"?"NEW":f.severity.toUpperCase()}</span>${esc(f.message)}</li>`).join("")}</ul>`:""}
   ${r.csv?`<p class="meta" style="margin-top:14px">Saved history: <a href="data/${esc(r.csv.file)}" target="_blank" rel="noopener">${esc(r.csv.file)}</a> · ${r.csv.rows} rows · ${r.csv.added} added this run</p>`:""}
   <div class="human"><b>For the committee:</b> what does this mean for allocation and sector weights? That call stays with students.</div>`;
   $("scrim").classList.add("open");$("x").focus();

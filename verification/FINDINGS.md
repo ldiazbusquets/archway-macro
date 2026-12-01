@@ -30,3 +30,14 @@ After the macro team interview, the tracked indicators changed from CPI / unempl
 ## Check: release calendar against the official BLS schedule (2026-11-22, passed)
 
 The first live run listed the next CPI and core CPI release as 2026-12-10 (November 2026 data), read from FRED's release schedule. The BLS CPI release schedule (bls.gov/schedule/news_release/cpi.htm) lists November 2026 CPI for Dec. 10, 2026, 8:30 AM. They match. The same BLS page confirms the October 2025 CPI release was canceled (2025 lapse in appropriations), which is the gap behind Finding 1.
+
+## Finding 3: the October 2025 CPI gap kept raising the same review flag (fixed 2026-12-01)
+
+BLS never published October 2025 CPI (2025 shutdown), so the October 2026 y/y for CPI and core CPI
+can't be calculated. Each run flagged it again as REVIEW, so the queue never cleared.
+
+Fix: `known_gaps` in `config/indicators.yaml` lists source holes the team has checked. A y/y that needs
+one is still left blank (never estimated), but it shows as a NOTE instead of a REVIEW item, and the
+dashboard and workbook show the newest y/y that *can* be calculated, with its own month
+(e.g. "3.7% · Sep 2026"). A gap that is not on the list still raises a REVIEW flag.
+This one goes away by itself after the December 10, 2026 release (November 2026 vs November 2025).

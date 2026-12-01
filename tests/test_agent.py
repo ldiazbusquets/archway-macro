@@ -268,3 +268,18 @@ def test_missing_schedule_is_reported_not_guessed(monkeypatch):
     monkeypatch.setattr(calmod, "_get", lambda p, q, s: {"releases": [{"id": 1, "name": "X"}]} if p == "series/release" else {"release_dates": []})
     cal, _ = calmod.live_calendar([{"id": "X", "name": "X", "frequency": "M"}], pd.Timestamp("2026-12-05"), None)
     assert cal[0]["date"] is None and "No scheduled release date" in cal[0]["note"]
+
+
+
+def test_known_gap_is_noted_once_not_flagged_for_review():
+    idx = pd.date_range("2024-01-01", "2026-10-01", freq="MS").drop(pd.Timestamp("2025-10-01"))
+    s = pd.Series([100 + i for i in range(len(idx))], index=idx, dtype=float)
+    ind = {"id": "CPIAUCSL", "name": "CPI", "frequency": "M", "units": "Index", "headline": "yoy_pct",
+           "stale_days": 75, "z_flag": 2.0}
+    m = compute_metrics(s, ind, 5)
+    assert m["headline"] is None and m["headline_fallback"]["date"] == "2026-09-01"     # Sep y/y offered, dated
+    gaps = [{"date": "2025-10-01", "series": ["CPIAUCSL"], "reason": "BLS canceled the October 2025 CPI release"}]
+    flags = check_series(s, ind, m, None, pd.Timestamp("2026-11-17"), gaps)
+    kinds = {f["kind"]: f["severity"] for f in flags}
+    assert kinds.get("known_gap") == "info" and "calc_gap" not in kinds
+    assert "Sep 2026" in next(f["message"] for f in flags if f["kind"] == "known_gap")
