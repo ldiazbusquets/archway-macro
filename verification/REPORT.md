@@ -1,6 +1,6 @@
 # Verification report
 
-Generated 2026-12-01 17:43 UTC by `verify/verify_fred.py`, which does not use the agent's code. Source of truth: FRED public graph CSV (`fredgraph.csv`), a different endpoint from the API the agent calls.
+Generated 2026-12-01 17:59 UTC by `verify/verify_fred.py`, which does not use the agent's code. Source of truth: FRED public graph CSV (`fredgraph.csv`), a different endpoint from the API the agent calls.
 
 ## 1. Source comparison (2 dates per indicator)
 
@@ -32,8 +32,8 @@ Generated 2026-12-01 17:43 UTC by `verify/verify_fred.py`, which does not use th
 Status file after the second run:
 
 ```
-Run at 2026-12-01T17:43:56+00:00 (live)
-[live] 3 indicators · 0 rows added · 2 to review · 0 errors
+Run at 2026-12-01T17:59:33+00:00 (live)
+[live] 3 indicators · 0 rows added · 0 to review · 0 errors
 No new data for any indicator since the last run.
 DGS10: no new data since the last run (latest 2026-11-27).
 CPIAUCSL: no new data since the last run (latest 2026-10-01).
@@ -51,8 +51,8 @@ Coming up in the next 7 days:
 Status file:
 
 ```
-Run at 2026-12-01T17:44:00+00:00 (live)
-[live] 3 indicators · 0 rows added · 2 to review · 1 errors
+Run at 2026-12-01T17:59:37+00:00 (live)
+[live] 3 indicators · 0 rows added · 0 to review · 1 errors
 No new data for any indicator since the last run.
 NOTAREALSERIES123: ERROR, could not refresh (series/observations failed: HTTP 400: {"error_code":400,"error_message":"Bad Request.  The series does not exist."}). Saved CSV left unchanged.
 CPIAUCSL: no new data since the last run (latest 2026-10-01).
