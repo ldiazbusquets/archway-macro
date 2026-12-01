@@ -7,3 +7,4 @@
 {"run_at": "2026-11-23T01:00:34+00:00", "mode": "live", "indicators": 3, "errors": 0, "to_review": 2, "new_releases": 0, "rows_added": 1803, "flags": ["CPIAUCSL:calc_gap", "CPILFESL:calc_gap"]}
 {"run_at": "2026-11-23T01:08:47+00:00", "mode": "live", "indicators": 3, "errors": 0, "to_review": 2, "new_releases": 0, "rows_added": 0, "flags": ["CPIAUCSL:calc_gap", "CPILFESL:calc_gap"]}
 {"run_at": "2026-11-30T19:43:44+00:00", "mode": "live", "indicators": 3, "errors": 0, "to_review": 2, "new_releases": 1, "rows_added": 4, "flags": ["CPIAUCSL:calc_gap", "CPILFESL:calc_gap"]}
+{"run_at": "2026-12-01T17:43:04+00:00", "mode": "live", "indicators": 3, "errors": 0, "to_review": 2, "new_releases": 1, "rows_added": 1, "flags": ["CPIAUCSL:calc_gap", "CPILFESL:calc_gap"]}
